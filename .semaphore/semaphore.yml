@@ -37,13 +37,13 @@ blocks:
                   "1.20-otp-28",
                   "1.20-otp-29",
                 ]
-            - env_var: SEMAPHORE_JOB_INDEX
+            - env_var: TEST_PARTITION
               values: ["1", "2", "3", "4", "5"]
-            - env_var: SEMAPHORE_JOB_COUNT
+            - env_var: TEST_PARTITIONS
               values: ["5"]
           commands:
             - checkout
-            - make test MIX_TEST_PARTITION=$SEMAPHORE_JOB_INDEX MIX_TEST_PARTITIONS=$SEMAPHORE_JOB_COUNT
+            - make test MIX_TEST_PARTITION=$TEST_PARTITION MIX_TEST_PARTITIONS=$TEST_PARTITIONS
 
 after_pipeline:
   task:
