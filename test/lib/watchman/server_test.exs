@@ -1,6 +1,11 @@
 defmodule Watchman.ServerTest do
   use ExUnit.Case
 
+  setup do
+    env = Application.get_all_env(:watchman)
+    on_exit(fn -> Application.put_all_env(watchman: env) end)
+  end
+
   test "host is not defined" do
     assert_raise RuntimeError, "Watchman Host is not defined", fn ->
       :ok = Application.put_env(:watchman, :host, nil)

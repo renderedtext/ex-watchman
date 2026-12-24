@@ -6,14 +6,19 @@ defmodule WatchmanHeartbeatTest do
     TestUDPServer.flush()
 
     {:ok, _hb} = Watchman.Heartbeat.start_link(interval: 1)
-    :timer.sleep(5000)
-
-    assert TestUDPServer.last_message() ==
-             "tagged.watchman.test.no_tag.no_tag.no_tag.heartbeat:4|g"
+    # Half a second away from the next heartbeat
+    :timer.sleep(4500)
+    assert last_heartbeat() in 4..5
 
     :timer.sleep(3000)
 
-    assert TestUDPServer.last_message() ==
-             "tagged.watchman.test.no_tag.no_tag.no_tag.heartbeat:7|g"
+    assert last_heartbeat() in 7..8
+  end
+
+  # Uptime is counted in whole clock seconds, so it can read one second high
+  defp last_heartbeat do
+    "tagged.watchman.test.no_tag.no_tag.no_tag.heartbeat:" <> value = TestUDPServer.last_message()
+    {seconds, "|g"} = Integer.parse(value)
+    seconds
   end
 end
